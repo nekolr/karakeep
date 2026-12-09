@@ -13,7 +13,7 @@ export default function NavBar() {
     <nav className="sticky top-0 z-50 border-b border-neutral-200/50 bg-white/70 backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-[1248px] items-center justify-between px-4 py-3">
         <a href="/">
-          <img src={Logo} alt="logo" className="w-36" />
+          <img src={Logo} alt="Karakeep" className="w-36" />
         </a>
 
         {/* Desktop navigation */}
@@ -23,6 +23,12 @@ export default function NavBar() {
             className="text-sm text-neutral-600 transition-colors hover:text-neutral-900"
           >
             Pricing
+          </a>
+          <a
+            href="/blog/"
+            className="text-sm text-neutral-600 transition-colors hover:text-neutral-900"
+          >
+            Blog
           </a>
           <a
             href={DOCS_LINK}
@@ -47,7 +53,7 @@ export default function NavBar() {
               buttonVariants({ variant: "outline" }),
             )}
           >
-            Login
+            Log in
           </a>
           <a
             href={CLOUD_SIGNUP_LINK}
@@ -86,6 +92,13 @@ export default function NavBar() {
               Pricing
             </a>
             <a
+              href="/blog/"
+              className="text-sm text-neutral-600 hover:text-neutral-900"
+              onClick={() => setMobileOpen(false)}
+            >
+              Blog
+            </a>
+            <a
               href={DOCS_LINK}
               target="_blank"
               className="text-sm text-neutral-600 hover:text-neutral-900"
@@ -109,7 +122,7 @@ export default function NavBar() {
                   buttonVariants({ variant: "outline", size: "sm" }),
                 )}
               >
-                Login
+                Log in
               </a>
               <a
                 href={CLOUD_SIGNUP_LINK}
