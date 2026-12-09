@@ -8,13 +8,23 @@ browser passes bot-protection checks more reliably than headless Chrome.
 The image targets `linux/amd64` because Google does not publish Linux Chrome
 builds for other architectures.
 
-## Build and run
+## Run
+
+Prebuilt images are published to GHCR by `.github/workflows/chrome-desktop.yml`
+(`ghcr.io/nekolr/karakeep-chrome-desktop:latest`).
 
 From `docker/`:
 
 ```sh
-docker compose build chrome
+docker compose pull chrome
 docker compose up -d chrome
+```
+
+To build locally instead, use `docker-compose.build.yml`:
+
+```sh
+docker compose -f docker-compose.build.yml build chrome
+docker compose -f docker-compose.build.yml up -d chrome
 ```
 
 Open `http://127.0.0.1:6080/vnc.html` for the desktop. Both the noVNC and
