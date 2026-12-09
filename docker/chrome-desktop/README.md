@@ -27,14 +27,14 @@ The default follows Karakeep's tested Chrome version. Rebuild the image after
 changing it:
 
 ```sh
-GOOGLE_CHROME_VERSION=157.0.8103.38 docker compose build --no-cache chrome
+GOOGLE_CHROME_VERSION=158.0.8127.88 docker compose build --no-cache chrome
 ```
 
 ## Configuration
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `GOOGLE_CHROME_VERSION` | `157.0.8103.38` | Google Chrome package version. |
+| `GOOGLE_CHROME_VERSION` | `158.0.8127.88` | Google Chrome package version. |
 | `UBUNTU_IMAGE` | `ubuntu:24.04` | Ubuntu base image, useful with a registry mirror. |
 | `CHROME_DOWNLOAD_URL` | Google package URL | Override the Chrome `.deb` download URL, for example a local cache. |
 | `CHROME_DOWNLOAD_PROXY` | empty | Proxy used only to download the Chrome package during the build. |
