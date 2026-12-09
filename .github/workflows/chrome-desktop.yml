@@ -40,7 +40,6 @@ jobs:
         env:
           INPUT_CHROME_VERSION: ${{ inputs.google_chrome_version }}
           REPO_OWNER: ${{ github.repository_owner }}
-          COMMIT_SHA: ${{ github.sha }}
         run: |
           owner=$(printf '%s' "$REPO_OWNER" | tr '[:upper:]' '[:lower:]')
           version="$INPUT_CHROME_VERSION"
@@ -51,12 +50,10 @@ jobs:
             echo "Failed to determine GOOGLE_CHROME_VERSION" >&2
             exit 1
           fi
-          short_sha=$(printf '%s' "$COMMIT_SHA" | cut -c1-8)
           created=$(date --utc +'%Y-%m-%dT%H:%M:%SZ')
           {
             echo "image=ghcr.io/${owner}/karakeep-chrome-desktop"
             echo "chrome_version=${version}"
-            echo "short_sha=${short_sha}"
             echo "created=${created}"
           } >> "$GITHUB_OUTPUT"
 
@@ -80,14 +77,13 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           load: ${{ github.event_name == 'pull_request' }}
           provenance: false
+          sbom: false
           build-args: |
             UBUNTU_APT_MIRROR=http://archive.ubuntu.com/ubuntu/
             GOOGLE_CHROME_VERSION=${{ steps.meta.outputs.chrome_version }}
           tags: |
             ${{ steps.meta.outputs.image }}:latest
-            ${{ steps.meta.outputs.image }}:release
             ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.chrome_version }}
-            ${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short_sha }}
           labels: |
             org.opencontainers.image.title=Karakeep Desktop Chrome
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
